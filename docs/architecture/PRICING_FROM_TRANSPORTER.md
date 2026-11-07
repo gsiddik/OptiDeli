@@ -104,13 +104,13 @@ Reading the mapping with the margin needs `rate.buy.view` (as buying prices toda
 |---|---|---|
 | D1 | Price per **fleet type**; every fleet type has its own base price. | No vehicle-specific rows. The vehicle only supplies its fleet type. |
 | D2 | **No matching row: allow a manual price with approval.** | The order is saved with `price_source = MANUAL`, status "waiting for price approval"; a user with `rate.approve` (not the author) approves the amount and reason; only then the order can be confirmed. Approved manual prices are in the snapshot and in the audit trail. |
-| D3 | *Open: the owner asked for an explanation (see the answer in the chat).* | Until answered: customer/project fixed selling tariffs keep winning (current behaviour). |
+| D3 | **Contract wins**: fixed customer/project SELL tariffs keep priority over the computed price. | Resolution order unchanged: fixed SELL, then mapping row margin (customer, else default), then markup rule. |
 | D4 | **Yes**: the tenant minimum margin is checked when a mapping row is approved. | A row below the minimum is refused, or needs the higher approval level. |
 | D5 | **Yes**: the price is locked when the order is confirmed. | The snapshot is used by the SPM; no silent recalculation. |
 | D6 | **Yes**: each cargo line priced by its own unit row, then summed. | A line without a row follows D2 (manual price with approval) for that line. |
 | D7 | **Margin can differ per customer.** | The mapping row keeps a *default* margin; an optional **customer (or project) margin** overrides it for that row (`rate_line_margins`: rate line, customer or project, mode, value). The base tariff is therefore resolved per customer at preview time (Tarif awal + the margin that applies to this customer) and stored in the order snapshot; the stored `sell_unit_price_minor` on the row is only the default-margin price. Today's markup rules stay as the fallback for rows with no margin. |
 
-Next step after D3: implementation plan in slices (data model and resolver first).
+All decisions are made; next step: implementation plan in slices (data model and resolver first).
 
 ## 8. Original questions (for reference)
 

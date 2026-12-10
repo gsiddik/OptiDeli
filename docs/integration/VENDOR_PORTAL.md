@@ -11,9 +11,10 @@ A seat is a person who can sign in to run the tenant's operations: its own staff
 OptiDeli counts them (a daily peak, `seat_snapshots`), shows the figures on **Vendor & portal** and reports each finished month to OptiNexus as
 usage of the `user_seat` meter (`optideli:seats:report`, daily; the month's peak; idempotency key `optideli-seats-YYYY-MM`).
 
-The subscription's `user_limit` is what is **included**: it never stops anyone being added. What is above it is billed by OptiNexus when the price
-that bills `user_seat` has an included quantity. Reporting needs the OptiDeli service account to hold the scope `usage.write`; until it does, the
-command records the month as FAILED and tries again on each run. Switching a vendor account off frees its seat.
+The OptiDeli manifest declares `user_limit` so OptiNexus can control central application access assignments. This does not block OptiDeli-local
+vendor accounts: the subscription's `user_limit` is the included quantity for billing, and usage above it can be billed through the `user_seat`
+meter. Reporting needs the OptiDeli service account to hold the scope `usage.write`; until it does, the command records the month as FAILED and
+tries again on each run. Switching a vendor account off frees its seat.
 
 ## The vendor's fleet
 In the portal a vendor registers **vehicles** (plate, vehicle type, capacity, box size) and **drivers** (name, SIM number, phone) and uploads their

@@ -41,7 +41,8 @@ class OptinexusManifest
         }
         usort($permissions, fn ($a, $b) => strcmp($a['permission_key'], $b['permission_key']));
 
-        $catalog = ['capabilities' => $capabilities, 'permissions' => $permissions, 'scopes' => explode(' ', NexusApi::SCOPES)];
+        $limitKeys = ['user_limit'];
+        $catalog = ['capabilities' => $capabilities, 'permissions' => $permissions, 'entitlement_limit_keys' => $limitKeys, 'scopes' => explode(' ', NexusApi::SCOPES)];
 
         return [
             'manifest_version' => self::VERSION,
@@ -55,6 +56,7 @@ class OptinexusManifest
             ],
             'capabilities' => $capabilities,
             'permissions' => $permissions,
+            'entitlement_limit_keys' => $limitKeys,
             // Registration data for the operator (not imported by the manifest command; see docs/architecture/OPTINEXUS_ADAPTER.md §6).
             'service_account' => ['scopes' => $catalog['scopes']],
             'oidc_client' => [

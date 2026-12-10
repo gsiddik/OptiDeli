@@ -252,6 +252,7 @@ class OptinexusSsoTest extends TestCase
         $this->assertSame('optideli.enterprise', $byKey['optideli.enterprise.manage']['capability_code']);
         $this->assertNull($byKey['optideli.operations.view']['capability_code']);
         $this->assertFalse($byKey['optideli.vendor.portal']['delegable']);
+        $this->assertSame(['user_limit'], $manifest['entitlement_limit_keys']);
         $this->assertSame(['optideli.enterprise', 'optideli.vendor_portal'], array_column($manifest['capabilities'], 'code'));
         $this->assertStringEndsWith('/api/v1/integration/optinexus/backchannel-logout', $manifest['oidc_client']['backchannel_logout_uri']);
     }
